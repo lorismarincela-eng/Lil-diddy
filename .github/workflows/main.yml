@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Stealth Unblocker</title>
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #000; font-family: sans-serif; }
+        .bar { background: #1a1a1a; padding: 10px; display: flex; gap: 10px; border-bottom: 1px solid #333; }
+        input { flex: 1; padding: 8px; border-radius: 4px; border: 1px solid #444; background: #222; color: white; }
+        button { padding: 8px 15px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        iframe { width: 100%; height: calc(100vh - 50px); border: none; background: white; }
+    </style>
+</head>
+<body>
+
+    <div class="bar">
+        <input type="text" id="target" placeholder="Enter URL (e.g. google.com)">
+        <button onclick="launch()">Launch Site</button>
+    </div>
+
+    <iframe id="view"></iframe>
+
+    <script>
+        function launch() {
+            let addr = document.getElementById('target').value;
+            if (!addr.startsWith('http')) addr = 'https://' + addr;
+            
+            // This is the engine that bypasses the block
+            const proxy = "https://api.allorigins.win/raw?url=";
+            document.getElementById('view').src = proxy + encodeURIComponent(addr);
+        }
+
+        // Press Enter to launch
+        document.getElementById('target').onkeydown = (e) => { if(e.key === 'Enter') launch(); };
+    </script>
+</body>
+</html>
